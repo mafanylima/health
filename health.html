@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shimmering Angels CPR</title>
+  <link rel="stylesheet" href="health.css"> 
+  <style>X
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #fff;
+      color: #333;
+      line-height: 1.5;
+    }
+    header {
+      position: fixed;
+      top:0; left:0; right:0;
+      background: rgba(0,0,0,0.7);
+      color: white;
+      padding: 10px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      font-size: 1.1rem;
+      font-weight: bold;
+    }
+    .logo span { color: #00AEEF; }
+    .nav-icons {
+      display: flex;
+      gap: 20px;
+    }
+    .nav-icons svg { width: 24px; height: 24px; fill: white; }
+    main { padding-top: 70px; }
+    .hero {
+      position: relative;
+      height: 80vh;
+      background: url('https://images.unsplash.com/photo-1581093450021-4a7360e9a6b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      padding: 0 20px;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+    }
+    .hero h1 {
+      font-size: 2.8rem;
+      margin-bottom: 12px;
+      z-index: 1;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin-bottom: 30px;
+      z-index: 1;
+    }
+    .btn {
+      background: #00AEEF;
+      color: white;
+      border: none;
+      padding: 14px 32px;
+      font-size: 1.1rem;
+      border-radius: 50px;
+      cursor: pointer;
+      z-index: 1;
+      box-shadow: 0 4px 12px rgba(0,174,239,0.4);
+    }
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      background: #f8f9fa;
+      font-size: 1.1rem;
+      color: #555;
+    }
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.2rem; }
+      .hero p { font-size: 1rem; }
+    }
+    h1 { font-size: 2.5rem; color: #d5dde6; }  
+.icon { font-size: 3rem; color: #00AEEF; }
+.cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  padding: 20px;
+}
+
+.section-box {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  padding: 32px 24px;
+  width: 100%;
+  max-width: 350px;
+  text-align: center;
+  transition: transform 0.3s;
+}
+
+.section-box:hover {
+  transform: translateY(-5px);
+}
+
+@media (max-width: 768px) {
+  .cards-container {
+    flex-direction: column; /* stacks on small screens */
+  }
+}
+.features-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  justify-content: center;
+  padding: 40px 20px;
+  background: #f9f9f9; /* light bg like your shot */
+}
+
+.feature-box {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  padding: 36px 28px;
+  width: 100%;
+  max-width: 380px;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.feature-box:hover {
+  transform: translateY(-8px);
+}
+
+.feature-icon {
+  font-size: 4rem;
+  color: #00AEEF; /* your brand blue */
+  margin-bottom: 20px;
+}
+
+.feature-box h2 {
+  font-size: 1.8rem;
+  color: #333;
+  margin-bottom: 12px;
+}
+
+.feature-box p {
+  color: #555;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .features-container {
+    flex-direction: column;
+  }
+}
+.about-section {
+  position: relative;
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-align: center;
+  overflow: hidden;
+  padding: 60px 20px;
+}
+
+.about-bg {
+  position: absolute;
+  inset: 0;
+  background: url('https://www.c2cfirstaidaquatics.com/wp-content/uploads/2021/09/what-is-asked-during-a-first-aid-and-cpr-test.jpg') center/cover no-repeat;
+  filter: brightness(0.6); /* darkens for text readability */
+  z-index: 1;
+}
+
+.about-content {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+}
+
+.about-title {
+  font-size: 3.5rem;
+  font-weight: bold;
+  color: #00AEEF;
+  margin-bottom: 10px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
+
+.tagline {
+  font-size: 1.6rem;
+  margin-bottom: 40px;
+  opacity: 0.9;
+}
+
+.love-title {
+  font-size: 2.8rem;
+  margin: 40px 0 20px;
+  color: #fff;
+  transition: all 0.4s ease;
+}
+
+.hover-glow:hover {
+  text-shadow: 0 0 20px #00AEEF, 0 0 30px #00AEEF;
+  transform: scale(1.05);
+}
+
+.description {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  margin-bottom: 20px;
+  color: #f0f0f0;
+  transition: all 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-5px);
+  color: #fff;
+  text-shadow: 0 0 10px rgba(0,174,239,0.5);
+}
+
+.learn-btn {
+  background: #00AEEF;
+  color: white;
+  border: none;
+  padding: 16px 40px;
+  font-size: 1.2rem;
+  border-radius: 50px;
+  cursor: pointer;
+  margin-top: 30px;
+  box-shadow: 0 6px 20px rgba(0,174,239,0.4);
+  transition: all 0.3s ease;
+}
+
+.hover-pulse:hover {
+  transform: scale(1.08);
+  box-shadow: 0 10px 30px rgba(0,174,239,0.6);
+  background: #008fd1;
+}
+
+@media (max-width: 768px) {
+  .about-title { font-size: 2.8rem; }
+  .love-title { font-size: 2.2rem; }
+  .description { font-size: 1.1rem; }
+}
+.hours-section {
+  position: relative;
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-align: center;
+  overflow: hidden;
+  padding: 60px 20px;
+}
+
+.hours-bg {
+  position: absolute;
+  inset: 0;
+  background: url('https://thumbs.dreamstime.com/b/group-people-instructor-practicing-cpr-group-people-instructor-practicing-cpr-mannequin-first-aid-class-131946705.jpg') center/cover no-repeat;
+  filter: brightness(0.65);
+  z-index: 1;
+}
+
+.hours-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+}
+
+.hours-content h1 {
+  font-size: 3rem;
+  color: #00AEEF;
+  margin-bottom: 10px;
+}
+
+.tagline {
+  font-size: 1.4rem;
+  margin-bottom: 40px;
+  opacity: 0.9;
+}
+
+.hours-box, .call-box {
+  background: rgba(0, 174, 239, 0.85);
+  border-radius: 16px;
+  padding: 30px;
+  margin: 20px auto;
+  max-width: 500px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+}
+
+.hours-box h2, .call-box h3 {
+  font-size: 1.8rem;
+  margin-bottom: 12px;
+}
+
+.hours-box p, .call-box p {
+  font-size: 1.2rem;
+  margin: 8px 0;
+}
+
+.phone {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #fff;
+}
+
+hr {
+  border: none;
+  border-top: 2px solid white;
+  width: 80%;
+  margin: 15px auto;
+}
+
+/* Slide-in animation - horizontal from left, one by one */
+@keyframes slideIn {
+  from { transform: translateX(-100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.slide-in {
+  animation: slideIn 1s ease-out forwards;
+}
+.spacer {
+  height: 80px;
+  background: white;
+}
+
+.courses-section {
+  padding: 40px 20px;
+  background: #f9f9f9;
+  text-align: center;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  color: #00AEEF;
+  margin-bottom: 40px;
+}
+
+.slider-container {
+  overflow: hidden;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.course-slider {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 20px;
+  scrollbar-width: thin;
+}
+
+.course-card {
+  flex: 0 0 320px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  overflow: hidden;
+  transition: transform 0.3s;
+  scroll-snap-align: start;
+}
+
+.course-card:hover {
+  transform: translateY(-10px);
+}
+
+.course-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.course-card h3 {
+  font-size: 1.4rem;
+  margin: 16px 12px 8px;
+  color: #333;
+}
+
+.course-card p {
+  font-size: 1rem;
+  color: #666;
+  padding: 0 12px 16px;
+}
+
+/* Horizontal slide-in animation */
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.slide-in {
+  animation: slideIn 1s ease-out forwards;
+}
+.site-footer {
+  background: #003366; /* deep blue */
+  color: white;
+  text-align: center;
+  padding: 60px 20px 30px;
+}
+
+.testimonial {
+  max-width: 700px;
+  margin: 0 auto 50px;
+}
+
+.avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: 0 auto 15px;
+  border: 4px solid #00AEEF;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.testimonial h3 {
+  font-size: 1.6rem;
+  margin: 10px 0 5px;
+}
+
+.role {
+  font-size: 1rem;
+  opacity: 0.8;
+  margin-bottom: 20px;
+}
+
+blockquote {
+  font-style: italic;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  margin: 20px 0;
+}
+
+.logo-section {
+  margin: 30px 0;
+}
+
+.footer-logo {
+  height: 50px;
+  margin-bottom: 10px;
+}
+
+.dots {
+  font-size: 2rem;
+  letter-spacing: 10px;
+  margin: 20px 0;
+  opacity: 0.6;
+}
+
+.links h4 {
+  font-size: 1.3rem;
+  margin-bottom: 15px;
+}
+
+.links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.links li {
+  margin: 8px 0;
+}
+
+.links a {
+  color: #a0cfff;
+  text-decoration: none;
+}
+
+.links a:hover {
+  color: white;
+  text-decoration: underline;
+}
+
+.subscribe {
+  margin: 40px 0;
+}
+
+.sub-form {
+  display: flex;
+  max-width: 400px;
+  margin: 15px auto;
+  border-radius: 50px;
+  overflow: hidden;
+}
+
+.sub-form input {
+  flex: 1;
+  padding: 14px 20px;
+  border: none;
+  font-size: 1rem;
+}
+
+.sub-form button {
+  background: #00AEEF;
+  color: white;
+  border: none;
+  padding: 14px 24px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.sub-form button:hover {
+  background: #008fd1;
+}
+
+.copyright {
+  font-size: 0.9rem;
+  opacity: 0.8;
+  margin-top: 30px;
+}
+
+@media (max-width: 768px) {
+  .testimonial { padding: 0 10px; }
+}
+  </style>
+</head>
+<body>
+  <button onclick="alert('profile')">profile</button>
+  <button onclick="alert('settings')">settings</button>
+  <script>
+    document.querySelector('.btn').addEventListener('click', function() {
+      window.location.href = 'https://example.com/signup';
+    });
+  </script>
+  <header>
+    <div class="logo">
+      <svg viewBox="0 0 24 24" width="32" height="32"><circle cx="12" cy="12" r="10" fill="#00AEEF"/><path d="M12 4v16" stroke="white" stroke-width="2"/></svg>
+      SHIMMERING <span>Angels CPR</span>
+    </div>
+    <div class="nav-icons">
+      <!-- Icons: clock, paintbrush, cross, wave, user -->
+      <svg><path d="M12 2a10 10 0 100 20 10 10 0 000-20z"/></svg>
+      <svg><path d="M12 2v20"/></svg>
+      <svg><circle cx="12" cy="12" r="10"/></svg>
+      <svg><path d="M12 2a10 10 0 100 20"/></svg>
+      <svg><circle cx="12" cy="8" r="4"/><path d="M4 20v-2a8 8 0 0116 0v2"/></svg>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Comprehensive CPR Training</h1>
+      <p>Our services are tailored to meet the needs of individuals and organizations, providing life-saving skills with practical, real-world applications.</p>
+      <button class="btn">Enroll Now</button>
+    </section>
+  </main>
+
+  <footer>
+    Your Career Path Begins Here
+  </footer>
+  <!-- Your old header/nav here -->
+
+  <section style="text-align:center; padding: 40px 20px;">
+    <h2>Your Career Path Begins Here</h2>
+    <div class="icon"><i class="fas fa-money-bill-wave"></i></div>  <!-- money bag icon -->
+  </section>
+  
+<div class="features-container">
+  <div class="feature-box">
+    <i class="fas fa-money-bill-wave feature-icon"></i> <!-- money bag icon -->
+    <h2>Affordability</h2>
+    <p>Our CPR training programs are designed to provide exceptional value at competitive prices.</p>
+  </div>
+
+  <div class="feature-box">
+    <i class="fas fa-certificate feature-icon"></i> <!-- accreditation badge; or use fa-shield-check if better -->
+    <h2>Accreditation</h2>
+    <p>We are a fully certified training center recognized by leading health and safety organizations.</p>
+  </div>
+</div>
+  <!-- Your footer or whatever's next -->
+   <div class="cards-container">
+  <div class="section-box">
+    <h2>School Programs</h2>
+    <p>With years of successful training, our graduates are highly skilled and trusted in their communities.</p>
+  </div>
+
+  <div class="section-box">
+    <h2>Track Record</h2>
+    <p>We offer flexible training schedules to accommodate your busy lifestyle.</p>
+  </div>
+</div>
+</div>
+<section class="about-section">
+  <div class="about-bg"></div> <!-- background overlay -->
+
+  <div class="about-content">
+    <h1 class="about-title">ABOUT US</h1>
+    <p class="tagline">Your Health, Our Commitment</p>
+
+    <h2 class="love-title hover-glow">We Love What We Do</h2>
+    <p class="description hover-lift">
+      Shimmering Angels Healthcare CPR LLC is dedicated to empowering individuals with essential life-saving skills through professional CPR and first aid training. Our mission is to equip healthcare professionals, first responders, childcare providers, and community members with the confidence and knowledge to respond effectively in emergencies.
+    </p>
+    <p class="description hover-lift">
+      We offer comprehensive, hands-on courses designed to meet the highest industry standards, ensuring participants leave fully prepared to handle critical situations. At Shimmering Angels, we believe in quality CPR creating a safer world—one trained responder at a time. We offer mobile, virtual, and interactive in-person sessions.
+    </p>
+
+    <button class="learn-btn hover-pulse">Learn More</button>
+  </div>
+</section>
+<section class="hours-section">
+  <div class="hours-bg"></div>
+
+  <div class="hours-content">
+    <h1 class="slide-in">Operating Hours</h1>
+    <p class="tagline slide-in" style="animation-delay: 0.3s;">We open around the clock. Call Us and Let's Start Working</p>
+
+    <div class="hours-box slide-in" style="animation-delay: 0.6s;">
+      <h2>Operating Hours</h2>
+      <p>Monday to Saturday</p>
+      <hr>
+      <p>7am to 7pm</p>
+    </div>
+
+    <div class="call-box slide-in" style="animation-delay: 0.9s;">
+      <h3>Call Us!</h3>
+      <p class="phone">+1 (704) 666-665-212</p>
+      <p>We would love to hear from you.</p>
+    </div>
+  </div>
+</section>
+
+</body><div class="spacer"></div> <!-- white gap -->
+
+<section class="courses-section">
+  <h1 class="section-title">OUR CERTIFIED CPR COURSES</h1>
+
+  <div class="slider-container">
+    <div class="course-slider">
+
+      <div class="course-card slide-in" style="animation-delay: 0.2s;">
+        <img src="https://thumbs.dreamstime.com/b/group-people-instructor-practicing-cpr-mannequin-first-aid-class-indoors-group-people-instructor-practicing-132585303.jpg" alt="Group CPR training">
+        <h3>BCLS (Basic Cardiac Life Support)</h3>
+        <p>Learn essential life-saving skills for cardiac and respiratory emergencies.</p>
+      </div>
+
+      <div class="course-card slide-in" style="animation-delay: 0.4s;">
+        <img src="https://c8.alamy.com/comp/T50XEF/group-of-people-with-instructor-performing-cpr-on-dummy-during-first-aid-training-T50XEF.jpg" alt="Classroom CPR">
+        <h3>Family and Friends CPR</h3>
+        <p>Basic techniques for non-professionals to protect loved ones.</p>
+      </div>
+
+      <div class="course-card slide-in" style="animation-delay: 0.6s;">
+        <img src="https://thumbs.dreamstime.com/b/group-people-instructor-practicing-cpr-group-people-instructor-practicing-cpr-mannequin-first-aid-class-131946705.jpg" alt="HeartCode evaluation">
+        <h3>HeartCode BLS Skills Evaluation</h3>
+        <p>Demonstrate and validate CPR skills for certification.</p>
+      </div>
+
+      <div class="course-card slide-in" style="animation-delay: 0.8s;">
+        <img src="https://c8.alamy.com/comp/3CXGEWM/cpr-training-on-medical-dummy-mannequin-person-practicing-chest-compressions-during-cpr-training-session-using-a-medical-mannequin-on-a-gray-mat-3CXGEWM.jpg" alt="Adult CPR with AED training">
+        <h3>Heartsaver Basic Adult & Infant CPR/AED</h3>
+        <p>CPR and AED for adults and infants in emergencies.</p>
+      </div>
+
+      <div class="course-card slide-in" style="animation-delay: 1s;">
+        <img src="https://images.pexels.com/photos/32769104/pexels-photo-32769104.jpeg" alt="First aid practice">
+        <h3>Heartsaver First Aid</h3>
+        <p>Handle minor injuries and emergencies with confidence.</p>
+      </div>
+
+      <div class="course-card slide-in" style="animation-delay: 1.2s;">
+        <img src="https://www.parents.com/thmb/CRJPaihOWSDek3Dy0naLiSo_EqQ=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/Parents-GettyImages-904194578-68b7e57e51e74d83860690ba450375c7.jpg" alt="Kids CPR class">
+        <h3>K-12 CPR Class</h3>
+        <p>Empower students and educators with basic CPR skills.</p>
+      </div>
+
+    </div>
+  </div>
+  <footer class="site-footer">
+  <div class="testimonial">
+    <div class="avatar">
+      <img src="https://news.vcu.edu/image/f11a6f0f-ad5b-4588-ab31-7462ddb7f748/tn" alt="Amelia Ava">
+    </div>
+    <h3>Amelia Ava</h3>
+    <p class="role">CPR Student</p>
+    <blockquote>
+      "The hands-on approach and real-life scenarios made this the best CPR training I've ever experienced – truly life-changing!"
+    </blockquote>
+  </div>
+
+  <div class="logo-section">
+    <img src="https://via.placeholder.com/150x50/00AEEF/FFFFFF?text=Shimmering+Angels+CPR" alt="Shimmering Angels CPR Logo" class="footer-logo">
+    <p>Your Healthcare, Our Commitment</p>
+  </div>
+
+  <div class="dots">
+    ○ ○ ○ ○ ○ ○
+  </div>
+
+  <div class="links">
+    <h4>Useful Links</h4>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Enroll Now</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Our Classes</a></li>
+      <li><a href="#">Contact Us</a></li>
+      <li><a href="#">Privacy Policy</a></li>
+      <li><a href="#">Terms And Conditions</a></li>
+    </ul>
+  </div>
+
+  <div class="subscribe">
+    <h4>Subscribe Now</h4>
+    <p>Don't miss our future updates! Subscribe today!</p>
+    <form class="sub-form">
+      <input type="email" placeholder="Your mail here" required>
+      <button type="submit"><i class="fas fa-envelope"></i></button>
+    </form>
+  </div>
+
+  <div class="copyright">
+    ©2024 Developed by NotififyAfrica Technologies<br>
+    <a href="https://www.notifiafrica.com">www.notifiafrica.com</a>
+  </div>
+</footer>
+</section>
+</html>
